@@ -267,6 +267,32 @@
       <p class="form-note" style="margin-top:10px">Draws are Mon / Wed / Sat nights, Nov 7–28. Winning numbers will be filled in after each draw.</p>
     </section>
 
+    <!-- Round 3 Powerball -->
+    <section class="card" aria-labelledby="pb3title">
+      <div class="section-head">
+        <div>
+          <h2 id="pb3title">Powerball · Round 3 · 20-draw run</h2>
+          <p class="summary">5 plays · $2 per play · 20 draws · $200 total · no Power Play · no Double Play · purchased Dec 7, 2026</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="Round 3 Powerball plays">
+        <table>
+          <thead><tr><th style="width:52px">Play</th><th>White balls</th><th style="width:96px">Powerball</th></tr></thead>
+          <tbody id="pb3PlaysBody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:22px 0 10px;font-size:15px;letter-spacing:-.01em">Draw schedule &amp; results</h3>
+      <div class="table-wrap" role="region" aria-label="Round 3 Powerball draw schedule and results">
+        <table>
+          <thead><tr><th>Draw</th><th>Winning numbers</th><th>Best result</th></tr></thead>
+          <tbody id="pb3DrawsBody"></tbody>
+        </table>
+      </div>
+      <p class="form-note" style="margin-top:10px">Draws are Mon / Wed / Sat nights, Dec 7–Jan 20. Winning numbers will be filled in after each draw.</p>
+    </section>
+
     <!-- Club Mega Millions -->
     <section class="card" aria-labelledby="mmTitle">
       <div id="mmReminder" class="reminder-banner hidden" role="note"></div>
@@ -382,14 +408,14 @@
       </div>
 
       <h3 style="margin:22px 0 10px;font-size:15px;letter-spacing:-.01em">Planned buys</h3>
-      <p class="summary" style="margin:0 0 12px">Round 1 done: Powerball $100 + Mega Millions $150 purchased 10/14. Round 2 Powerball $100 purchased 11/5 (draws 11/7–11/28). Round 2 Mega Millions $150 purchased 11/23 (draws 11/24–12/25). Going forward: 5 Powerball plays + 3 Mega Millions plays per round, 10 draws each ($250/round). With $370 remaining, the planned Powerball Round 3 ($100, 10 draws from Nov 30) fits, leaving about $270.</p>
+      <p class="summary" style="margin:0 0 12px">Round 1 done: Powerball $100 + Mega Millions $150 purchased 10/14. Round 2 Powerball $100 purchased 11/5 (draws 11/7–11/28). Round 2 Mega Millions $150 purchased 11/23 (draws 11/24–12/25). Round 3 Powerball $200 purchased 12/7 (5 plays × 20 draws, 12/7–1/20). With $170 of the pot remaining, a Round 3 Mega Millions buy ($150, 3 plays × 10 draws) still fits, leaving about $20.</p>
       <div class="table-wrap" role="region" aria-label="Planned buys">
         <table class="planned-table">
           <thead><tr><th>Round</th><th>Game</th><th>Plays &times; Draws</th><th>Est. cost</th><th>Status</th></tr></thead>
           <tbody>
             <tr><td>Round 2</td><td>Powerball</td><td>5 plays &times; 10 draws</td><td class="num">$100.00</td><td><span class="status-purchased">Purchased</span></td></tr>
             <tr><td>Round 2</td><td>Mega Millions</td><td>3 plays &times; 10 draws</td><td class="num">$150.00</td><td><span class="status-purchased">Purchased</span></td></tr>
-            <tr><td>Round 3</td><td>Powerball</td><td>5 plays &times; 10 draws</td><td class="num">$100.00</td><td><span class="status-planned">Planned</span></td></tr>
+            <tr><td>Round 3</td><td>Powerball</td><td>5 plays &times; 20 draws</td><td class="num">$200.00</td><td><span class="status-purchased">Purchased</span></td></tr>
             <tr><td>Round 3</td><td>Mega Millions</td><td>3 plays &times; 10 draws</td><td class="num">$150.00</td><td><span class="status-planned">Planned</span></td></tr>
             <tr><td>Round 4</td><td>Powerball</td><td>5 plays &times; 10 draws</td><td class="num">$100.00</td><td><span class="status-planned">Planned</span></td></tr>
             <tr><td>Round 4</td><td>Mega Millions</td><td>3 plays &times; 10 draws</td><td class="num">$150.00</td><td><span class="status-planned">Planned</span></td></tr>
@@ -561,6 +587,59 @@
     return '<tr'+(isWin?' class="win-row"':'')+'><td style="font-weight:600;white-space:nowrap">'+d.label+'</td><td>'+winCell+'</td><td>'+bestCell+'</td></tr>';
   }).join('');
 
+  // --- Round 3 Powerball run (purchased Dec 7, 2026; no Power Play, no Double Play) ---
+  const pb3Plays=[
+    {n:'A', whites:[13,44,49,52,60], pb:9},
+    {n:'B', whites:[10,17,52,63,64], pb:5},
+    {n:'C', whites:[3,17,28,29,46], pb:4},
+    {n:'D', whites:[5,15,34,47,55], pb:22},
+    {n:'E', whites:[6,10,44,48,54], pb:2}
+  ];
+  const pb3Draws=[
+    {label:'Mon 12/7'},
+    {label:'Wed 12/9'},
+    {label:'Sat 12/12'},
+    {label:'Mon 12/14'},
+    {label:'Wed 12/16'},
+    {label:'Sat 12/19'},
+    {label:'Mon 12/21'},
+    {label:'Wed 12/23'},
+    {label:'Sat 12/26'},
+    {label:'Mon 12/28'},
+    {label:'Wed 12/30'},
+    {label:'Sat 1/2'},
+    {label:'Mon 1/4'},
+    {label:'Wed 1/6'},
+    {label:'Sat 1/9'},
+    {label:'Mon 1/11'},
+    {label:'Wed 1/13'},
+    {label:'Sat 1/16'},
+    {label:'Mon 1/18'},
+    {label:'Wed 1/20'}
+  ];
+  const pb3PlaysBody=document.getElementById('pb3PlaysBody');
+  if(pb3PlaysBody){
+    pb3PlaysBody.innerHTML=pb3Plays.map(p=>{
+      const whites=p.whites.map(n=>ballHTML(n,false,false)).join('');
+      return '<tr><td class="play-num">'+p.n+'</td><td><div class="balls">'+whites+'</div></td><td><div class="balls">'+ballHTML(p.pb,true,false)+'</div></td></tr>';
+    }).join('');
+  }
+  const pb3DrawsBody=document.getElementById('pb3DrawsBody');
+  if(pb3DrawsBody){
+    pb3DrawsBody.innerHTML=pb3Draws.map(function(d){
+      const winCell=d.winning?'<div class="balls">'+d.winning.whites.map(function(n){return ballHTML(n,false,false);}).join('')+ballHTML(d.winning.pb,true,false)+'</div>':'<span class="pending">Pending</span>';
+      const prize=Number(d.prize)||0;
+      const isWin=prize>0;
+      let bestCell;
+      if(isWin){
+        bestCell='<div class="win-line"><span class="win-badge">Win</span><span class="win-prize num">'+fmtMoney(prize)+'</span></div>'+(d.best?String(d.best).replace(/</g,'&lt;'):'');
+      }else{
+        bestCell=d.best?String(d.best).replace(/</g,'&lt;'):'<span class="pending">Pending</span>';
+      }
+      return '<tr'+(isWin?' class="win-row"':'')+'><td style="font-weight:600;white-space:nowrap">'+d.label+'</td><td>'+winCell+'</td><td>'+bestCell+'</td></tr>';
+    }).join('');
+  }
+
   // --- Club Mega Millions run ---
   const mmPlays=[
     {n:'A', whites:[5,14,15,25,28], mb:13, mult:'10x'},
@@ -648,6 +727,7 @@
     const games=[
       {game:'Powerball', list:draws},
       {game:'Powerball Round 2', list:pb2Draws},
+      {game:'Powerball Round 3', list:pb3Draws},
       {game:'Mega Millions', list:mmDraws},
       {game:'Mega Millions Round 2', list:mm2Draws}
     ];
@@ -731,7 +811,14 @@
       {n:'A', whites:[5,43,48,54,61], pb:24, multiplier:'2x'},
       {n:'B', whites:[12,29,51,55,59], pb:3, multiplier:'2x'},
       {n:'C', whites:[3,11,15,23,37], pb:22, multiplier:'3x'}
-    ], draw:'11/24/26–12/25/26 (10 draws)', cost:150, result:''}
+    ], draw:'11/24/26–12/25/26 (10 draws)', cost:150, result:''},
+    {game:'Powerball', plays:[
+      {n:'A', whites:[13,44,49,52,60], pb:9},
+      {n:'B', whites:[10,17,52,63,64], pb:5},
+      {n:'C', whites:[3,17,28,29,46], pb:4},
+      {n:'D', whites:[5,15,34,47,55], pb:22},
+      {n:'E', whites:[6,10,44,48,54], pb:2}
+    ], draw:'12/7/26–1/20/27 (20 draws)', cost:200, result:''}
   ];
 
   function fmtMoney(n){
@@ -742,7 +829,7 @@
     const tickets=bakedInClubTickets.slice();
     const spent=tickets.reduce((sum,t)=> sum + (Number(t.cost)||0), 0);
     const remaining=POT - spent;
-    budgetLine.textContent='Spent: '+fmtMoney(spent)+' · Remaining: '+fmtMoney(remaining)+' of $'+POT;
+    budgetLine.textContent='Spent: '+fmtMoney(spent)+' · Remaining: '+fmtMoney(remaining)+' of $'+POT+' · App balance: $201.00';
     budgetPill.innerHTML='Pot $'+POT+' &nbsp;·&nbsp; <span style="color:var(--muted);font-weight:500">Left</span> <strong>'+fmtMoney(remaining)+'</strong>';
 
     if(tickets.length===0){
