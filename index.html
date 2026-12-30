@@ -434,7 +434,7 @@
       </div>
 
       <h3 style="margin:22px 0 10px;font-size:15px;letter-spacing:-.01em">Planned buys</h3>
-      <p class="summary" style="margin:0 0 12px">Round 1 done: Powerball $100 + Mega Millions $150 purchased 10/14. Round 2 Powerball $100 purchased 11/5 (draws 11/7–11/28). Round 2 Mega Millions $150 purchased 11/23 (draws 11/24–12/25). Round 3 Powerball $200 purchased 12/7 (5 plays × 20 draws, 12/7–1/20). Round 3 Mega Millions $150 purchased 12/28 (3 plays × 10 draws, 12/29–1/29, no subscription). Club totals: $850 spent, $35 won, $55 pool balance remaining.</p>
+      <p class="summary" style="margin:0 0 12px">Round 1 done: Powerball $100 + Mega Millions $150 purchased 10/14. Round 2 Powerball $100 purchased 11/5 (draws 11/7–11/28). Round 2 Mega Millions $150 purchased 11/23 (draws 11/24–12/25). Round 3 Powerball $200 purchased 12/7 (5 plays × 20 draws, 12/7–1/20). Round 3 Mega Millions $150 purchased 12/28 (3 plays × 10 draws, 12/29–1/29, no subscription). Club totals: $850 spent, $50 won, $70 pool balance remaining.</p>
       <div class="table-wrap" role="region" aria-label="Planned buys">
         <table class="planned-table">
           <thead><tr><th>Round</th><th>Game</th><th>Plays &times; Draws</th><th>Est. cost</th><th>Status</th></tr></thead>
@@ -751,7 +751,7 @@
     {n:'C', whites:[40,45,57,65,68], mb:18, mult:'2x'}
   ];
   const mm3Draws=[
-    {label:'Tue 12/29'},
+    {label:'Tue 12/29', winning:{whites:[2,8,28,52,55], mb:5}, best:'Play A won $15 — Mega Ball only, 3x; Plays B and C matched nothing', prize:15},
     {label:'Fri 1/1'},
     {label:'Tue 1/5'},
     {label:'Fri 1/8'},
@@ -892,7 +892,7 @@
   function renderClub(){
     const tickets=bakedInClubTickets.slice();
     const spent=tickets.reduce((sum,t)=> sum + (Number(t.cost)||0), 0);
-    const won=35;
+    const won=50;
     const remaining=POT - spent + won;
     budgetLine.textContent='Spent: '+fmtMoney(spent)+' · Won: '+fmtMoney(won)+' · Pool balance remaining: '+fmtMoney(remaining)+' (pot $'+POT+')';
     budgetPill.innerHTML='Pot $'+POT+' &nbsp;·&nbsp; <span style="color:var(--muted);font-weight:500">Left</span> <strong>'+fmtMoney(remaining)+'</strong>';
